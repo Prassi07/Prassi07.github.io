@@ -1,0 +1,668 @@
+---
+layout: publication_single
+permalink: "/faith"
+
+title: "FAITH: Force-Driven Active Perception for Generalized Blind Insertion"
+authors: '<b>Prasanna Sriganesh</b><sup>1</sup>, Juan Borbon<sup>2</sup>, Matthew Travers<sup>1</sup>, Dingqi Zhang<sup>2</sup>, Jiuguang Wang<sup>2</sup>'
+conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multiply Labs<sup>2</sup> &nbsp;&middot;&nbsp; Preliminary Results (Ongoing Work)'
+---
+{% include base_path %}
+
+<style>
+.faith-wrap {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1e1e24;
+}
+.faith-status-banner {
+  background: linear-gradient(135deg, #f4f7ff 0%, #eef2ff 100%);
+  border: 1px solid #d7e1f8;
+  border-left: 4px solid #00265e;
+  border-radius: 10px;
+  padding: 0.85rem 1.1rem;
+  margin: 0 0 1.5rem 0;
+  font-size: 0.94em;
+  line-height: 1.55;
+  color: #1f2937;
+}
+.faith-status-banner strong {
+  color: #00265e;
+}
+.faith-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+  border-bottom: 2px solid #e6ebf7;
+  padding-bottom: 0.38rem;
+  margin: 0 0 0.9rem 0;
+}
+.faith-section-title {
+  margin: 0;
+  font-size: 1.24em;
+  font-weight: 700;
+  color: #00265e;
+  letter-spacing: -0.01em;
+}
+.faith-section-meta {
+  font-size: 0.82em;
+  font-weight: 600;
+  color: #64748b;
+}
+.faith-lead {
+  text-align: justify;
+  margin: 0 0 0.9rem 0;
+  color: #2b303a;
+  line-height: 1.62;
+}
+.faith-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.5rem 0 0.1rem 0;
+  justify-content: center;
+}
+.faith-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.82rem;
+  border-radius: 999px;
+  font-size: 0.82em;
+  font-weight: 600;
+  background: #f0f4fc;
+  color: #00265e;
+  border: 1px solid #d5e0f5;
+}
+
+/* Video showcase */
+.faith-video-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+.faith-video-box {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b1120;
+  box-shadow: 0 8px 22px rgba(0, 38, 94, 0.11);
+  border: 1px solid #dce3f2;
+}
+.faith-video-box video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.faith-video-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.7rem 1rem;
+  background: #f8fafd;
+  border-top: 1px solid #e5ebf5;
+  font-size: 0.87em;
+  line-height: 1.45;
+  color: #374151;
+}
+.faith-tag {
+  display: inline-block;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.faith-tag-gold {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f3d27a;
+}
+.faith-tag-blue {
+  background: #e0ebff;
+  color: #1e3a8a;
+  border: 1px solid #bfdbfe;
+}
+.faith-tag-green {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+/* Legend */
+.faith-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 0 0 1.05rem 0;
+  font-size: 0.84em;
+  font-weight: 600;
+  color: #334155;
+}
+.faith-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+.faith-swatch {
+  width: 16px;
+  height: 12px;
+  border-radius: 4px;
+  display: inline-block;
+}
+.faith-swatch-solid {
+  background: linear-gradient(90deg, #00265e 0%, #2563eb 100%);
+}
+.faith-swatch-striped {
+  background: repeating-linear-gradient(
+    -45deg,
+    #60a5fa,
+    #60a5fa 4px,
+    #dbeafe 4px,
+    #dbeafe 8px
+  );
+  border: 1px solid #3b82f6;
+}
+.faith-swatch-shape {
+  background: #38bdf8;
+}
+.faith-swatch-pose {
+  background: #00265e;
+}
+
+/* Fun Stacked E2E Bar Plot */
+.faith-chart-card {
+  width: 100%;
+  position: relative;
+}
+.faith-stacked-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  width: 100%;
+}
+.faith-sbar-row {
+  display: grid;
+  grid-template-columns: 195px 1fr 118px;
+  align-items: center;
+  gap: 0.8rem;
+}
+@media (max-width: 680px) {
+  .faith-sbar-row {
+    grid-template-columns: 1fr 100px;
+    gap: 0.3rem 0.55rem;
+  }
+  .faith-sbar-label {
+    grid-column: 1 / -1;
+  }
+}
+.faith-sbar-label {
+  font-size: 0.9em;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.25;
+}
+.faith-sbar-row.is-faith .faith-sbar-label {
+  color: #00265e;
+  font-weight: 800;
+}
+.faith-sbar-track {
+  position: relative;
+  width: 100%;
+  height: 30px;
+  background: #f1f5fb;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+  background-image: linear-gradient(
+    to right,
+    transparent 24.8%, rgba(148, 163, 184, 0.22) 25%, transparent 25.2%,
+    transparent 49.8%, rgba(148, 163, 184, 0.22) 50%, transparent 50.2%,
+    transparent 74.8%, rgba(148, 163, 184, 0.22) 75%, transparent 75.2%
+  );
+}
+.faith-seg-1,
+.faith-seg-2 {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  font-size: 0.78em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: filter 0.18s ease;
+}
+.faith-sbar-row:hover .faith-seg-1,
+.faith-sbar-row:hover .faith-seg-2 {
+  filter: brightness(1.05);
+}
+.faith-seg-1 {
+  padding-right: 0.5rem;
+  color: #ffffff;
+  border-radius: 10px 0 0 10px;
+}
+.faith-seg-1.only {
+  border-radius: 10px;
+}
+.faith-seg-2 {
+  border-radius: 0 10px 10px 0;
+  justify-content: center;
+  font-size: 0.72em;
+}
+
+/* Color themes per row */
+.is-faith .faith-seg-1 {
+  background: linear-gradient(90deg, #00265e 0%, #1d4ed8 100%);
+}
+.is-faith .faith-seg-2 {
+  background: repeating-linear-gradient(
+    -45deg,
+    #60a5fa,
+    #60a5fa 5px,
+    #bfdbfe 5px,
+    #bfdbfe 10px
+  );
+  border-left: 2px solid #ffffff;
+  color: #00265e;
+}
+.is-base .faith-seg-1 {
+  background: linear-gradient(90deg, #64748b 0%, #7c93b5 100%);
+}
+.is-base .faith-seg-2 {
+  background: repeating-linear-gradient(
+    -45deg,
+    #cbd5e1,
+    #cbd5e1 5px,
+    #e2e8f0 5px,
+    #e2e8f0 10px
+  );
+  border-left: 2px solid #ffffff;
+  color: #334155;
+}
+.is-drop .faith-seg-1 {
+  background: linear-gradient(90deg, #dc6b6b 0%, #ef8a8a 100%);
+}
+
+.faith-sbar-nums {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.faith-sbar-total {
+  font-size: 0.98em;
+  font-weight: 800;
+  color: #334155;
+}
+.is-faith .faith-sbar-total {
+  color: #00265e;
+  font-size: 1.06em;
+}
+.faith-sbar-delta {
+  font-size: 0.74em;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 0.12rem;
+}
+.is-faith .faith-sbar-delta {
+  color: #166534;
+  background: #dcfce7;
+  padding: 0.06rem 0.42rem;
+  border-radius: 999px;
+}
+
+.faith-axis-row {
+  display: grid;
+  grid-template-columns: 195px 1fr 118px;
+  gap: 0.8rem;
+  margin-top: 0.35rem;
+  font-size: 0.74em;
+  font-weight: 600;
+  color: #94a3b8;
+}
+@media (max-width: 680px) {
+  .faith-axis-row {
+    display: none;
+  }
+}
+.faith-axis-ticks {
+  display: flex;
+  justify-content: space-between;
+}
+
+.faith-footnote {
+  margin: 1rem 0 0 0;
+  padding: 0.65rem 0.9rem;
+  background: #f8fafd;
+  border: 1px solid #e6ecf6;
+  border-radius: 9px;
+  font-size: 0.84em;
+  line-height: 1.5;
+  color: #475569;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Separate Force-Geometry Grounding Chart (Paired Shape + Pose Bars) */
+.faith-causal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  width: 100%;
+}
+.faith-causal-row {
+  display: grid;
+  grid-template-columns: 195px 1fr;
+  align-items: center;
+  gap: 0.8rem;
+}
+@media (max-width: 680px) {
+  .faith-causal-row {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}
+.faith-causal-label {
+  font-size: 0.88em;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.25;
+}
+.faith-causal-row.is-normal .faith-causal-label {
+  color: #00265e;
+}
+.faith-causal-sub {
+  display: block;
+  font-size: 0.82em;
+  font-weight: 500;
+  color: #64748b;
+  margin-top: 0.1rem;
+}
+.faith-pair-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+}
+.faith-mini-bar {
+  display: grid;
+  grid-template-columns: 1fr 48px;
+  align-items: center;
+  gap: 0.55rem;
+}
+.faith-mini-track {
+  height: 13px;
+  background: #f1f5fb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.faith-mini-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+.faith-mini-fill.shape {
+  background: #38bdf8;
+}
+.faith-mini-fill.shape.muted {
+  background: #93c5fd;
+}
+.faith-mini-fill.pose {
+  background: linear-gradient(90deg, #00265e 0%, #2563eb 100%);
+}
+.faith-mini-fill.pose.drop {
+  background: #e06c6c;
+}
+.faith-mini-val {
+  font-size: 0.8em;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #334155;
+}
+.faith-mini-val.drop {
+  color: #b91c1c;
+}
+</style>
+
+<div class="faith-wrap">
+
+  <!-- Status Banner -->
+  <div class="faith-status-banner">
+    <strong>Early Preview:</strong> Initial zero-shot UR5e hardware demos and preliminary simulation results from our ongoing work on <strong>FAITH</strong>. Full technical details and expanded benchmarks will be released in our upcoming paper.
+  </div>
+
+  <!-- 1. Hero Teaser & High-Level Overview -->
+  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: center; margin-bottom: 1.65rem;">
+    <img class="project_pic" style="width: 100%; max-width: 780px; height: auto; border-radius: 10px; margin-bottom: 0.95rem;" src="/images/faith/teaser_rollout.png" alt="FAITH zero-shot UR5e blind insertion on held-out Cross peg with real-time 3D belief convergence" />
+    <p class="faith-lead" style="margin-bottom: 0.35rem;">
+      Inserting an unfamiliar part without vision under large pose uncertainty is ambiguous because identical wrist force-torque (F/T) measurements can arise across distinct 3D shapes and 6D poses. Given candidate 3D shapes and coarse pose priors, <strong>FAITH</strong> uses wrist F/T as an active spatial sensor&mdash;probing contacts to narrow shape and 6D pose uncertainty before handing off to blind insertion across unseen peg-held and bore-held parts (including held-out Cross, Ellipse, and US Charger families).
+    </p>
+    <div class="faith-pill-row">
+      <span class="faith-pill">No Online Vision</span>
+      <span class="faith-pill">Wrist F/T Active Probing</span>
+      <span class="faith-pill">64 Unseen 3D Part Pairs</span>
+      <span class="faith-pill">Zero-Shot UR5e Transfer</span>
+    </div>
+  </div>
+
+  <!-- 2. Real-Robot Zero-Shot UR5e Demonstrations (Full Deploy Only — No MPC) -->
+  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1.65rem;">
+    <div class="faith-section-header">
+      <h2 class="faith-section-title">Zero-Shot UR5e Hardware Rollouts</h2>
+      <span class="faith-section-meta">Full FAITH Deploy &middot; No Vision &middot; No Real Fine-Tuning</span>
+    </div>
+
+    <div class="faith-video-stack">
+      <div class="faith-video-box">
+        <video controls muted playsinline preload="metadata" poster="/images/faith/faith_cross_poster.jpg">
+          <source src="/images/faith/faith_cross_demo.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+        <div class="faith-video-caption">
+          <span><strong>Cross Peg (2 Full-Deploy Trials):</strong> Robot view (<em>left</em>), live 3D candidate belief over unseen geometries and poses (<em>center</em>), and belief &amp; wrist F/T traces (<em>right</em>).</span>
+          <span class="faith-tag faith-tag-gold">Held-Out Family</span>
+        </div>
+      </div>
+
+      <div class="faith-video-box">
+        <video controls muted playsinline preload="metadata" poster="/images/faith/faith_rectangle_poster.jpg">
+          <source src="/images/faith/faith_rectangle_demo.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
+        <div class="faith-video-caption">
+          <span><strong>Rectangle Peg (2 Full-Deploy Trials):</strong> Active wrist F/T probing narrows candidate shape and orientation uncertainty before blind insertion.</span>
+          <span class="faith-tag faith-tag-blue">Zero-Shot Sim-to-Real</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Preliminary End-to-End Results (Self-Explanatory Stacked 1st + 2nd Attempt Bar Plot) -->
+  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1.65rem;">
+    <div class="faith-section-header">
+      <h2 class="faith-section-title">Preliminary End-to-End Blind Seating</h2>
+      <span class="faith-section-meta">64 Unseen Peg &amp; Bore Pairs &middot; 511 Trials</span>
+    </div>
+
+    <div class="faith-legend">
+      <span class="faith-legend-item"><span class="faith-swatch faith-swatch-solid"></span>1st Attempt Seating</span>
+      <span class="faith-legend-item"><span class="faith-swatch faith-swatch-striped"></span>+ 2nd Attempt (Belief-Guided Retry)</span>
+    </div>
+
+    <div class="faith-chart-card">
+      <div class="faith-stacked-bars">
+
+        <div class="faith-sbar-row is-faith">
+          <div class="faith-sbar-label">FAITH (Active Search + Insert)</div>
+          <div class="faith-sbar-track">
+            <div class="faith-seg-1" style="width: 94.7%;">94.7%</div>
+            <div class="faith-seg-2" style="width: 3.9%;" title="+3.9% on 2nd attempt"></div>
+          </div>
+          <div class="faith-sbar-nums">
+            <span class="faith-sbar-total">98.6%</span>
+            <span class="faith-sbar-delta">+3.9% &middot; 0 jams</span>
+          </div>
+        </div>
+
+        <div class="faith-sbar-row is-base">
+          <div class="faith-sbar-label">MPC Probing + Estimator</div>
+          <div class="faith-sbar-track">
+            <div class="faith-seg-1" style="width: 77.7%;">77.7%</div>
+            <div class="faith-seg-2" style="width: 12.3%;" title="+12.3% on 2nd attempt">+12.3%</div>
+          </div>
+          <div class="faith-sbar-nums">
+            <span class="faith-sbar-total">90.0%</span>
+            <span class="faith-sbar-delta">77.7% 1st try</span>
+          </div>
+        </div>
+
+        <div class="faith-sbar-row is-base">
+          <div class="faith-sbar-label">Random Probing + Estimator</div>
+          <div class="faith-sbar-track">
+            <div class="faith-seg-1" style="width: 74.0%;">74.0%</div>
+            <div class="faith-seg-2" style="width: 12.3%;" title="+12.3% on 2nd attempt">+12.3%</div>
+          </div>
+          <div class="faith-sbar-nums">
+            <span class="faith-sbar-total">86.3%</span>
+            <span class="faith-sbar-delta">74.0% 1st try</span>
+          </div>
+        </div>
+
+        <div class="faith-sbar-row is-drop">
+          <div class="faith-sbar-label">Insertion Only (No Search)</div>
+          <div class="faith-sbar-track">
+            <div class="faith-seg-1 only" style="width: 13.1%;">13.1%</div>
+          </div>
+          <div class="faith-sbar-nums">
+            <span class="faith-sbar-total">13.1%</span>
+            <span class="faith-sbar-delta">No search / retry</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="faith-axis-row">
+        <div></div>
+        <div class="faith-axis-ticks">
+          <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+        </div>
+        <div></div>
+      </div>
+    </div>
+
+    <div class="faith-footnote">
+      <strong>What is a 2nd attempt?</strong> When exterior contacts leave symmetric alignments indistinguishable (for example, 180&deg;-rotated parts), FAITH retains both modes in its belief&mdash;if insertion fails on the top-ranked mode, it retracts and tries the next highest-ranked mode without restarting search.<br />
+      <strong>MPC probing:</strong> Uses the world model present in our estimator to evaluate a BALD objective.
+    </div>
+  </div>
+
+  <!-- 4. Separate Section: Force-Geometry Grounding Check -->
+  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1.65rem;">
+    <div class="faith-section-header">
+      <h2 class="faith-section-title">Force&ndash;Geometry Grounding Check</h2>
+      <span class="faith-section-meta">Causal Interventions on Identical Rollouts (511 Trials)</span>
+    </div>
+
+    <div class="faith-legend">
+      <span class="faith-legend-item"><span class="faith-swatch faith-swatch-shape"></span>Shape Accuracy (Top-1 Design)</span>
+      <span class="faith-legend-item"><span class="faith-swatch faith-swatch-pose"></span>Exact Shape + Pose Retrieval (R@1)</span>
+    </div>
+
+    <div class="faith-causal-list">
+
+      <div class="faith-causal-row is-normal">
+        <div class="faith-causal-label">
+          Normal Active Probing
+          <span class="faith-causal-sub">Unperturbed F/T, geometry &amp; pose</span>
+        </div>
+        <div class="faith-pair-bars">
+          <div class="faith-mini-bar">
+            <div class="faith-mini-track"><div class="faith-mini-fill shape" style="width: 93.9%;"></div></div>
+            <span class="faith-mini-val">93.9%</span>
+          </div>
+          <div class="faith-mini-bar">
+            <div class="faith-mini-track"><div class="faith-mini-fill pose" style="width: 89.0%;"></div></div>
+            <span class="faith-mini-val">89.0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faith-causal-row">
+        <div class="faith-causal-label">
+          Zero Wrist F/T
+          <span class="faith-causal-sub">Removes force sensing at test time</span>
+        </div>
+        <div class="faith-pair-bars">
+          <div class="faith-mini-bar">
+            <div class="faith-mini-track"><div class="faith-mini-fill shape muted" style="width: 34.2%;"></div></div>
+            <span class="faith-mini-val drop">34.2%</span>
+          </div>
+          <div class="faith-mini-bar">
+            <div class="faith-mini-track"><div class="faith-mini-fill pose drop" style="width: 11.0%;"></div></div>
+            <span class="faith-mini-val drop">11.0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faith-causal-row">
+        <div class="faith-causal-label">
+          Geometry Swap
+          <span class="faith-causal-sub">Replaces candidate 3D shapes</span>
+        </div>
+        <div class="faith-pair-bars">
+          <div class="faith-mini-bar">
+            <div class="faith-mini-track"><div class="faith-mini-fill shape muted" style="width: 36.8%;"></div></div>
+            <span class="faith-mini-val drop">36.8%</span>
+          </div>
+          <div class="faith-mini-bar">
+            <div class="faith-mini-track"><div class="faith-mini-fill pose drop" style="width: 23.3%;"></div></div>
+            <span class="faith-mini-val drop">23.3%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faith-causal-row">
+        <div class="faith-causal-label">
+          Pose Perturbation
+          <span class="faith-causal-sub">Perturbs candidate pose anchors</span>
+        </div>
+        <div class="faith-pair-bars">
+          <div class="faith-mini-bar">
+            <div class="faith-mini-track"><div class="faith-mini-fill shape" style="width: 93.5%;"></div></div>
+            <span class="faith-mini-val">93.5%</span>
+          </div>
+          <div class="faith-mini-bar">
+            <div class="faith-mini-track"><div class="faith-mini-fill pose drop" style="width: 1.2%;"></div></div>
+            <span class="faith-mini-val drop">0.8%</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="faith-footnote">
+      Zeroing wrist F/T or swapping candidate 3D geometries collapses both shape and pose retrieval, while perturbing candidate poses keeps shape identification intact (93.5%) and collapses exact pose retrieval (0.8%)&mdash;confirming that FAITH relies on 3D geometry&ndash;force correspondence rather than kinematic shortcuts.
+    </div>
+  </div>
+
+  <!-- 5. Ongoing Work -->
+  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1rem;">
+    <div class="faith-section-header">
+      <h2 class="faith-section-title">What&rsquo;s Next</h2>
+    </div>
+    <p class="faith-lead" style="margin-bottom: 0;">
+      Ongoing work focuses on continuous off-grid localization across wide priors, quantitative UR5e trials on held-out peg-held and bore-held parts, and comparisons against reactive blind-insertion baselines.
+    </p>
+  </div>
+
+</div>
