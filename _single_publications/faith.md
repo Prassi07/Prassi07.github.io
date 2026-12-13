@@ -444,12 +444,12 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
   <!-- 1. Hero Teaser & High-Level Overview -->
   <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: center; margin-bottom: 1.65rem;">
     <img class="project_pic" style="width: 100%; max-width: 780px; height: auto; border-radius: 10px; margin-bottom: 0.95rem;" src="/images/faith/teaser_rollout.png" alt="FAITH zero-shot UR5e blind insertion on held-out Cross peg with real-time 3D belief convergence" />
-    <p class="faith-lead" style="margin-bottom: 0.35rem;">
-      Inserting an unfamiliar part without vision under large pose uncertainty is ambiguous because identical wrist force-torque (F/T) measurements can arise across distinct 3D shapes and 6D poses. Given candidate 3D shapes and coarse pose priors, <strong>FAITH</strong> uses wrist F/T as an active spatial sensor&mdash;probing contacts to narrow shape and 6D pose uncertainty before handing off to blind insertion across unseen peg-held and bore-held parts (including held-out Cross, Ellipse, and US Charger families).
+    <p class="faith-lead" style="margin-bottom: 0.55rem;">
+      Inserting an unfamiliar part without vision under large pose uncertainty is ambiguous because identical wrist force-torque (F/T) measurements can arise across distinct 3D shapes and 6D poses. Given candidate 3D shapes and coarse pose priors, <strong>FAITH</strong> separates active spatial uncertainty resolution from compliant seating across unseen peg-held and bore-held parts (including held-out Cross, Ellipse, and US Charger families). A contact-belief estimator with a learned contact world model scores candidate shape-and-pose hypotheses against measured wrist F/T, guiding a <strong>co-adapted RL active search policy</strong> to select multi-step disambiguating probes&mdash;unlike myopic single-step MPC probing&mdash;before handing off to a local compliant blind insertion policy once alignment narrows.
     </p>
     <div class="faith-pill-row">
       <span class="faith-pill">No Online Vision</span>
-      <span class="faith-pill">Wrist F/T Active Probing</span>
+      <span class="faith-pill">Co-Adapted RL Active Search</span>
       <span class="faith-pill">64 Unseen 3D Part Pairs</span>
       <span class="faith-pill">Zero-Shot UR5e Transfer</span>
     </div>
@@ -490,8 +490,13 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
   <!-- 3. Preliminary End-to-End Results (Self-Explanatory Stacked 1st + 2nd Attempt Bar Plot) -->
   <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1.65rem;">
     <div class="faith-section-header">
-      <h2 class="faith-section-title">Preliminary End-to-End Blind Seating</h2>
-      <span class="faith-section-meta">64 Unseen Peg &amp; Bore Pairs &middot; 511 Trials</span>
+      <h2 class="faith-section-title">Preliminary Simulation Results: End-to-End Blind Seating</h2>
+      <span class="faith-section-meta">Simulation &middot; 64 Unseen Peg &amp; Bore Pairs &middot; 511 Trials</span>
+    </div>
+
+    <div class="faith-pill-row" style="justify-content: flex-start; margin: 0 0 0.95rem 0;">
+      <span class="faith-pill">Initial Prior: up to &plusmn;10&nbsp;mm XY, &plusmn;5&deg; tilt, &plusmn;180&deg; yaw</span>
+      <span class="faith-pill">4 Unseen Candidate Shapes &middot; 32 Hypotheses</span>
     </div>
 
     <div class="faith-legend">
@@ -503,7 +508,7 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
       <div class="faith-stacked-bars">
 
         <div class="faith-sbar-row is-faith">
-          <div class="faith-sbar-label">FAITH (Active Search + Insert)</div>
+          <div class="faith-sbar-label">FAITH (RL Active Search + Insert)</div>
           <div class="faith-sbar-track">
             <div class="faith-seg-1" style="width: 94.7%;">94.7%</div>
             <div class="faith-seg-2" style="width: 3.9%;" title="+3.9% on 2nd attempt"></div>
@@ -562,7 +567,7 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
 
     <div class="faith-footnote">
       <strong>What is a 2nd attempt?</strong> When exterior contacts leave symmetric alignments indistinguishable (for example, 180&deg;-rotated parts), FAITH retains both modes in its belief&mdash;if insertion fails on the top-ranked mode, it retracts and tries the next highest-ranked mode without restarting search.<br />
-      <strong>MPC probing:</strong> Uses the world model present in our estimator to evaluate a BALD objective.
+      <strong>MPC probing:</strong> Selects probes by evaluating a BALD information-gain objective with our learned contact world model (using the same estimator without co-adapted RL search).
     </div>
   </div>
 
@@ -570,7 +575,7 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
   <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1.65rem;">
     <div class="faith-section-header">
       <h2 class="faith-section-title">Force&ndash;Geometry Grounding Check</h2>
-      <span class="faith-section-meta">Causal Interventions on Identical Rollouts (511 Trials)</span>
+      <span class="faith-section-meta">Simulation &middot; Causal Interventions on Identical Rollouts (511 Trials)</span>
     </div>
 
     <div class="faith-legend">
