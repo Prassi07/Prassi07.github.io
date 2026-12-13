@@ -130,10 +130,44 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
   color: #1e3a8a;
   border: 1px solid #bfdbfe;
 }
-.faith-tag-green {
-  background: #dcfce7;
-  color: #166534;
-  border: 1px solid #86efac;
+.faith-tag-dark {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+}
+.faith-tag-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.faith-subhead {
+  font-size: 0.8em;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0.15rem 0 0.55rem 0;
+}
+.faith-divider {
+  width: 100%;
+  height: 1px;
+  background: #e6ebf5;
+  margin: 1.1rem 0 1.0rem 0;
+}
+.faith-tbar-fill {
+  height: 100%;
+  border-radius: 8px;
+  background: #1e40af;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.48rem;
+  box-sizing: border-box;
+  font-size: 0.77em;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Legend */
@@ -429,17 +463,16 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
 <div class="faith-wrap">
 
   <!-- Status Banner -->
-  <div class="faith-status-banner">
-    <strong>Early Preview:</strong> Initial zero-shot UR5e hardware demos and preliminary simulation results from our ongoing work on <strong>FAITH</strong>. Full technical details and expanded benchmarks will be released in our upcoming paper.
+  <div class="faith-status-banner" style="margin-bottom: 1.1rem; padding: 0.7rem 1rem;">
+    <strong>Early Preview:</strong> Initial zero-shot UR5e hardware demos and preliminary simulation results from our ongoing work on <strong>FAITH</strong>. Full technical details will be released in our upcoming paper.
   </div>
 
-  <!-- 1. Hero Teaser & High-Level Overview -->
-  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: center; margin-bottom: 1.65rem;">
-    <img class="project_pic" style="width: 100%; max-width: 780px; height: auto; border-radius: 10px; margin-bottom: 0.95rem;" src="/images/faith/teaser_rollout.png" alt="FAITH zero-shot UR5e blind insertion on held-out Cross peg with real-time 3D belief convergence" />
-    <p class="faith-lead" style="margin-bottom: 0.55rem;">
-      Inserting an unfamiliar part without vision under large pose uncertainty is ambiguous because identical wrist force-torque (F/T) measurements can arise across distinct 3D shapes and 6D poses. Given candidate 3D shapes and coarse pose priors, <strong>FAITH</strong> separates active spatial uncertainty resolution from compliant seating across unseen peg-held and bore-held parts (including held-out Cross, Ellipse, and US Charger families). A contact-belief estimator with a learned contact world model scores candidate shape-and-pose hypotheses against measured wrist F/T, guiding a <strong>co-adapted RL active search policy</strong> to select multi-step disambiguating probes&mdash;unlike myopic single-step MPC probing&mdash;before handing off to a local compliant blind insertion policy once alignment narrows.
+  <!-- 1. Compact 3-Sentence Overview (keeps Video 1 visible above the fold!) -->
+  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1.35rem; padding: 1.15rem 1.5rem;">
+    <p class="faith-lead" style="margin-bottom: 0.55rem; font-size: 0.96em;">
+      Inserting an unfamiliar part without vision under wide pose uncertainty is ambiguous because identical wrist force-torque (F/T) wrenches can arise across distinct 3D shapes and 6D poses. Given candidate 3D shapes and coarse pose priors, <strong>FAITH</strong> uses a contact-belief estimator with a learned contact world model to guide a <strong>co-adapted RL active search policy</strong>&mdash;selecting multi-step disambiguating probes rather than myopic single-step MPC. Once shape and 6D pose uncertainty narrow, FAITH hands off to a local compliant blind insertion policy across unseen peg-held and bore-held parts (including held-out Cross, Ellipse, and US Charger families).
     </p>
-    <div class="faith-pill-row">
+    <div class="faith-pill-row" style="margin-top: 0.15rem;">
       <span class="faith-pill">No Online Vision</span>
       <span class="faith-pill">Co-Adapted RL Active Search</span>
       <span class="faith-pill">64 Unseen 3D Part Pairs</span>
@@ -447,50 +480,66 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
     </div>
   </div>
 
-  <!-- 2. Real-Robot Zero-Shot UR5e Demonstrations (Full Deploy Only — No MPC) -->
-  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1.65rem;">
+  <!-- 2. Real-Robot Zero-Shot UR5e Demonstrations (Autoplay, Muted, Looping — Above the Fold!) -->
+  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1.55rem;">
     <div class="faith-section-header">
       <h2 class="faith-section-title">Zero-Shot UR5e Hardware Rollouts</h2>
-      <span class="faith-section-meta">Full FAITH Deploy &middot; No Vision &middot; No Real Fine-Tuning</span>
+      <span class="faith-section-meta">Full FAITH Deploy &middot; 1&times; Real-Time &middot; No Vision &middot; No Real Fine-Tuning</span>
     </div>
 
     <div class="faith-video-stack">
       <div class="faith-video-box">
-        <video controls muted playsinline preload="metadata" poster="/images/faith/faith_cross_poster.jpg">
+        <video autoplay muted loop playsinline controls preload="auto" poster="/images/faith/faith_cross_poster.jpg">
           <source src="/images/faith/faith_cross_demo.mp4" type="video/mp4" />
           Your browser does not support HTML5 video.
         </video>
         <div class="faith-video-caption">
           <span><strong>Cross Peg (2 Full-Deploy Trials):</strong> Robot view (<em>left</em>), live 3D candidate belief over unseen geometries and poses (<em>center</em>), and belief &amp; wrist F/T traces (<em>right</em>).</span>
-          <span class="faith-tag faith-tag-gold">Held-Out Family</span>
+          <span class="faith-tag-group">
+            <span class="faith-tag faith-tag-dark">1&times; Real-Time</span>
+            <span class="faith-tag faith-tag-gold">Held-Out Family</span>
+          </span>
         </div>
       </div>
 
       <div class="faith-video-box">
-        <video controls muted playsinline preload="metadata" poster="/images/faith/faith_rectangle_poster.jpg">
+        <video autoplay muted loop playsinline controls preload="auto" poster="/images/faith/faith_rectangle_poster.jpg">
           <source src="/images/faith/faith_rectangle_demo.mp4" type="video/mp4" />
           Your browser does not support HTML5 video.
         </video>
         <div class="faith-video-caption">
           <span><strong>Rectangle Peg (2 Full-Deploy Trials):</strong> Active wrist F/T probing narrows candidate shape and orientation uncertainty before blind insertion.</span>
-          <span class="faith-tag faith-tag-blue">Zero-Shot Sim-to-Real</span>
+          <span class="faith-tag-group">
+            <span class="faith-tag faith-tag-dark">1&times; Real-Time</span>
+            <span class="faith-tag faith-tag-blue">Zero-Shot Sim-to-Real</span>
+          </span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 3. Preliminary End-to-End Results (Self-Explanatory Stacked 1st + 2nd Attempt Bar Plot) -->
-  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1.65rem;">
+  <!-- 3. Visual Walkthrough Strip (Fig. 1) -->
+  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: center; margin-bottom: 1.55rem;">
+    <div class="faith-section-header">
+      <h2 class="faith-section-title">Closed-Loop Blind Insertion Overview</h2>
+      <span class="faith-section-meta">Blind Start &rarr; Active Probing &rarr; Flush Seating</span>
+    </div>
+    <img class="project_pic" style="width: 100%; max-width: 760px; height: auto; border-radius: 10px; margin: 0.2rem 0 0 0;" src="/images/faith/teaser_rollout.png" alt="FAITH zero-shot UR5e blind insertion on held-out Cross peg with real-time 3D belief convergence" />
+  </div>
+
+  <!-- 4. Preliminary End-to-End Results (Updated Numbers + Median Task Time) -->
+  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1.55rem;">
     <div class="faith-section-header">
       <h2 class="faith-section-title">Preliminary Simulation Results: End-to-End Blind Seating</h2>
       <span class="faith-section-meta">Simulation &middot; 64 Unseen Peg &amp; Bore Pairs &middot; 511 Trials</span>
     </div>
 
-    <div class="faith-pill-row" style="justify-content: flex-start; margin: 0 0 0.95rem 0;">
+    <div class="faith-pill-row" style="justify-content: flex-start; margin: 0 0 0.85rem 0;">
       <span class="faith-pill">Initial Prior: up to &plusmn;10&nbsp;mm XY, &plusmn;5&deg; tilt, &plusmn;180&deg; yaw</span>
       <span class="faith-pill">4 Unseen Candidate Shapes &middot; 32 Hypotheses</span>
     </div>
 
+    <div class="faith-subhead">Seating Success Rate (Higher is Better &uarr;)</div>
     <div class="faith-legend">
       <span class="faith-legend-item"><span class="faith-swatch faith-swatch-solid"></span>1st Attempt Seating</span>
       <span class="faith-legend-item"><span class="faith-swatch faith-swatch-striped"></span>+ 2nd Attempt (Belief-Guided Retry)</span>
@@ -502,46 +551,46 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
         <div class="faith-sbar-row is-faith">
           <div class="faith-sbar-label">FAITH (RL Active Search + Insert)</div>
           <div class="faith-sbar-track">
-            <div class="faith-seg-1" style="width: 94.7%;">94.7%</div>
-            <div class="faith-seg-2" style="width: 3.9%;" title="+3.9% on 2nd attempt"></div>
+            <div class="faith-seg-1" style="width: 94.5%;">94.5%</div>
+            <div class="faith-seg-2" style="width: 3.3%;" title="+3.3% on 2nd attempt"></div>
           </div>
           <div class="faith-sbar-nums">
-            <span class="faith-sbar-total">98.6%</span>
-            <span class="faith-sbar-delta">+3.9% 2nd try</span>
+            <span class="faith-sbar-total">97.8%</span>
+            <span class="faith-sbar-delta">+3.3% 2nd try</span>
           </div>
         </div>
 
-        <div class="faith-sbar-row is-base">
-          <div class="faith-sbar-label">MPC Probing + Estimator</div>
-          <div class="faith-sbar-track">
-            <div class="faith-seg-1" style="width: 77.7%;">77.7%</div>
-            <div class="faith-seg-2" style="width: 12.3%;" title="+12.3% on 2nd attempt">+12.3%</div>
-          </div>
-          <div class="faith-sbar-nums">
-            <span class="faith-sbar-total">90.0%</span>
-            <span class="faith-sbar-delta">77.7% 1st try</span>
-          </div>
-        </div>
-
-        <div class="faith-sbar-row is-base">
+        <div class="faith-sbar-row">
           <div class="faith-sbar-label">Random Probing + Estimator</div>
           <div class="faith-sbar-track">
-            <div class="faith-seg-1" style="width: 74.0%;">74.0%</div>
-            <div class="faith-seg-2" style="width: 12.3%;" title="+12.3% on 2nd attempt">+12.3%</div>
+            <div class="faith-seg-1" style="width: 78.7%;">78.7%</div>
+            <div class="faith-seg-2" style="width: 9.6%;" title="+9.6% on 2nd attempt">+9.6%</div>
           </div>
           <div class="faith-sbar-nums">
-            <span class="faith-sbar-total">86.3%</span>
-            <span class="faith-sbar-delta">74.0% 1st try</span>
+            <span class="faith-sbar-total">88.3%</span>
+            <span class="faith-sbar-delta">78.7% 1st try</span>
           </div>
         </div>
 
-        <div class="faith-sbar-row is-drop">
-          <div class="faith-sbar-label">Insertion Only (No Search)</div>
+        <div class="faith-sbar-row">
+          <div class="faith-sbar-label">MPC Probing + Estimator</div>
           <div class="faith-sbar-track">
-            <div class="faith-seg-1 only" style="width: 13.1%;">13.1%</div>
+            <div class="faith-seg-1" style="width: 76.9%;">76.9%</div>
+            <div class="faith-seg-2" style="width: 10.6%;" title="+10.6% on 2nd attempt">+10.6%</div>
           </div>
           <div class="faith-sbar-nums">
-            <span class="faith-sbar-total">13.1%</span>
+            <span class="faith-sbar-total">87.5%</span>
+            <span class="faith-sbar-delta">76.9% 1st try</span>
+          </div>
+        </div>
+
+        <div class="faith-sbar-row">
+          <div class="faith-sbar-label">Insertion Only (No Search)</div>
+          <div class="faith-sbar-track">
+            <div class="faith-seg-1 only" style="width: 15.7%;">15.7%</div>
+          </div>
+          <div class="faith-sbar-nums">
+            <span class="faith-sbar-total">15.7%</span>
             <span class="faith-sbar-delta">No search / retry</span>
           </div>
         </div>
@@ -552,6 +601,56 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
         <div></div>
         <div class="faith-axis-ticks">
           <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+        </div>
+        <div></div>
+      </div>
+    </div>
+
+    <div class="faith-divider"></div>
+
+    <div class="faith-subhead">Median Total Task Time: Search + Insertion (Lower is Better &darr;)</div>
+    <div class="faith-chart-card">
+      <div class="faith-stacked-bars">
+
+        <div class="faith-sbar-row faith-tbar-row is-faith">
+          <div class="faith-sbar-label">FAITH (RL Active Search + Insert)</div>
+          <div class="faith-sbar-track">
+            <div class="faith-tbar-fill" style="width: 33.8%;">5.4 s</div>
+          </div>
+          <div class="faith-sbar-nums">
+            <span class="faith-sbar-total">5.4 s</span>
+            <span class="faith-sbar-delta">&gt;2&times; faster</span>
+          </div>
+        </div>
+
+        <div class="faith-sbar-row faith-tbar-row">
+          <div class="faith-sbar-label">MPC Probing + Estimator</div>
+          <div class="faith-sbar-track">
+            <div class="faith-tbar-fill" style="width: 73.1%;">11.7 s</div>
+          </div>
+          <div class="faith-sbar-nums">
+            <span class="faith-sbar-total">11.7 s</span>
+            <span class="faith-sbar-delta">2.2&times; slower</span>
+          </div>
+        </div>
+
+        <div class="faith-sbar-row faith-tbar-row">
+          <div class="faith-sbar-label">Random Probing + Estimator</div>
+          <div class="faith-sbar-track">
+            <div class="faith-tbar-fill" style="width: 83.1%;">13.3 s</div>
+          </div>
+          <div class="faith-sbar-nums">
+            <span class="faith-sbar-total">13.3 s</span>
+            <span class="faith-sbar-delta">2.5&times; slower</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="faith-axis-row">
+        <div></div>
+        <div class="faith-axis-ticks">
+          <span>0 s</span><span>4 s</span><span>8 s</span><span>12 s</span><span>16 s</span>
         </div>
         <div></div>
       </div>
