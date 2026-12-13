@@ -1,6 +1,8 @@
 ---
 layout: publication_single
 permalink: "/faith"
+sitemap: false
+noindex: true
 
 title: "FAITH: Force-Driven Active Perception for Generalized Blind Insertion"
 authors: '<b>Prasanna Sriganesh</b><sup>1</sup>, Juan Borbon<sup>2</sup>, Matthew Travers<sup>1</sup>, Dingqi Zhang<sup>2</sup>, Jiuguang Wang<sup>2</sup>'
