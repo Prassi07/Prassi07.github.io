@@ -467,12 +467,13 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
     <strong>Early Preview:</strong> Initial zero-shot UR5e hardware demos and preliminary simulation results from our ongoing work on <strong>FAITH</strong>. Full technical details will be released in our upcoming paper.
   </div>
 
-  <!-- 1. Compact 3-Sentence Overview (keeps Video 1 visible above the fold!) -->
-  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1.35rem; padding: 1.15rem 1.5rem;">
+  <!-- 1. Hero Overview Figure + Compact 3-Sentence Pitch -->
+  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: center; margin-bottom: 1.5rem; padding: 1.25rem 1.5rem;">
+    <img class="project_pic" style="width: 100%; max-width: 740px; height: auto; border-radius: 10px; margin: 0 0 0.85rem 0;" src="/images/faith/teaser_rollout.png" alt="FAITH zero-shot UR5e blind insertion on held-out Cross peg with real-time 3D belief convergence" />
     <p class="faith-lead" style="margin-bottom: 0.55rem; font-size: 0.96em;">
       Inserting an unfamiliar part without vision under wide pose uncertainty is ambiguous because identical wrist force-torque (F/T) wrenches can arise across distinct 3D shapes and 6D poses. Given candidate 3D shapes and coarse pose priors, <strong>FAITH</strong> uses a contact-belief estimator with a learned contact world model to guide a <strong>co-adapted RL active search policy</strong>&mdash;selecting multi-step disambiguating probes rather than myopic single-step MPC. Once shape and 6D pose uncertainty narrow, FAITH hands off to a local compliant blind insertion policy across unseen peg-held and bore-held parts (including held-out Cross, Ellipse, and US Charger families).
     </p>
-    <div class="faith-pill-row" style="margin-top: 0.15rem;">
+    <div class="faith-pill-row" style="margin-top: 0.1rem;">
       <span class="faith-pill">No Online Vision</span>
       <span class="faith-pill">Co-Adapted RL Active Search</span>
       <span class="faith-pill">64 Unseen 3D Part Pairs</span>
@@ -518,16 +519,7 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
     </div>
   </div>
 
-  <!-- 3. Visual Walkthrough Strip (Fig. 1) -->
-  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: center; margin-bottom: 1.55rem;">
-    <div class="faith-section-header">
-      <h2 class="faith-section-title">Closed-Loop Blind Insertion Overview</h2>
-      <span class="faith-section-meta">Blind Start &rarr; Active Probing &rarr; Flush Seating</span>
-    </div>
-    <img class="project_pic" style="width: 100%; max-width: 760px; height: auto; border-radius: 10px; margin: 0.2rem 0 0 0;" src="/images/faith/teaser_rollout.png" alt="FAITH zero-shot UR5e blind insertion on held-out Cross peg with real-time 3D belief convergence" />
-  </div>
-
-  <!-- 4. Preliminary End-to-End Results (Updated Numbers + Median Task Time) -->
+  <!-- 3. Preliminary End-to-End Results (Updated Numbers + Median Task Time) -->
   <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1.55rem;">
     <div class="faith-section-header">
       <h2 class="faith-section-title">Preliminary Simulation Results: End-to-End Blind Seating</h2>
