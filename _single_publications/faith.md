@@ -526,6 +526,10 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
       <span class="faith-section-meta">Simulation &middot; 64 Unseen Peg &amp; Bore Pairs &middot; 511 Trials</span>
     </div>
 
+    <p class="faith-lead" style="margin-bottom: 0.7rem; font-size: 0.94em;">
+      Each simulation episode places the robot blind over an unseen peg-held or bore-held part alongside three unseen distractor shapes, requiring it to identify the true shape and 6D pose from wrist F/T alone before seating. To isolate the impact of learned active search, Random Probing and MPC Probing use the same estimator and insertion controller as FAITH.
+    </p>
+
     <div class="faith-pill-row" style="justify-content: flex-start; margin: 0 0 0.85rem 0;">
       <span class="faith-pill">Initial Prior: up to &plusmn;10&nbsp;mm XY, &plusmn;5&deg; tilt, &plusmn;180&deg; yaw</span>
       <span class="faith-pill">4 Unseen Candidate Shapes &middot; 32 Hypotheses</span>
@@ -661,6 +665,10 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
       <span class="faith-section-meta">Simulation &middot; Causal Interventions on Identical Rollouts (511 Trials)</span>
     </div>
 
+    <p class="faith-lead" style="margin-bottom: 0.8rem; font-size: 0.94em;">
+      To verify the estimator relies on 3D geometry&ndash;force correspondence rather than kinematic shortcuts, we apply test-time causal interventions to identical active-probing rollouts.
+    </p>
+
     <div class="faith-legend">
       <span class="faith-legend-item"><span class="faith-swatch faith-swatch-shape"></span>Shape Accuracy (Top-1 Design)</span>
       <span class="faith-legend-item"><span class="faith-swatch faith-swatch-pose"></span>Exact Shape + Pose Retrieval (R@1)</span>
@@ -747,7 +755,7 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
     </div>
 
     <div class="faith-footnote">
-      Zeroing wrist F/T or swapping candidate 3D geometries collapses both shape and pose retrieval, while perturbing candidate poses keeps shape identification intact (93.5%) and collapses exact pose retrieval (0.8%)&mdash;confirming that FAITH relies on 3D geometry&ndash;force correspondence rather than kinematic shortcuts.
+      Zeroing F/T or swapping candidate geometries collapses both shape and pose retrieval, whereas perturbing candidate poses keeps shape identification intact (93.5%) while collapsing exact pose retrieval (0.8%).
     </div>
   </div>
 
