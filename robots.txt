@@ -1,6 +1,0 @@
-User-agent: *
-Disallow: /faith
-Disallow: /faith/
-Disallow: /images/faith/
-
-Sitemap: https://www.prassi.me/sitemap.xml
