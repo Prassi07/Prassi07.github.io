@@ -510,7 +510,7 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
           </div>
           <div class="faith-sbar-nums">
             <span class="faith-sbar-total">98.6%</span>
-            <span class="faith-sbar-delta">+3.9% &middot; 0 jams</span>
+            <span class="faith-sbar-delta">+3.9% 2nd try</span>
           </div>
         </div>
 
