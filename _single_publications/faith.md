@@ -157,26 +157,26 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
   display: inline-block;
 }
 .faith-swatch-solid {
-  background: linear-gradient(90deg, #00265e 0%, #2563eb 100%);
+  background: #1e40af;
 }
 .faith-swatch-striped {
   background: repeating-linear-gradient(
     -45deg,
-    #60a5fa,
-    #60a5fa 4px,
+    #93c5fd,
+    #93c5fd 4px,
     #dbeafe 4px,
     #dbeafe 8px
   );
-  border: 1px solid #3b82f6;
+  border: 1px solid #60a5fa;
 }
 .faith-swatch-shape {
-  background: #38bdf8;
+  background: #0d9488;
 }
 .faith-swatch-pose {
-  background: #00265e;
+  background: #1e40af;
 }
 
-/* Fun Stacked E2E Bar Plot */
+/* Stacked E2E Bar Plot (Unified Legend-Matched Palette) */
 .faith-chart-card {
   width: 100%;
   position: relative;
@@ -184,18 +184,25 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
 .faith-stacked-bars {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.65rem;
   width: 100%;
 }
 .faith-sbar-row {
   display: grid;
-  grid-template-columns: 195px 1fr 118px;
+  grid-template-columns: 195px 1fr 112px;
   align-items: center;
   gap: 0.8rem;
+  padding: 0.42rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+.faith-sbar-row.is-faith {
+  background: #f3f7ff;
+  border-color: #d6e4fb;
 }
 @media (max-width: 680px) {
   .faith-sbar-row {
-    grid-template-columns: 1fr 100px;
+    grid-template-columns: 1fr 96px;
     gap: 0.3rem 0.55rem;
   }
   .faith-sbar-label {
@@ -203,7 +210,7 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
   }
 }
 .faith-sbar-label {
-  font-size: 0.9em;
+  font-size: 0.89em;
   font-weight: 600;
   color: #334155;
   line-height: 1.25;
@@ -215,18 +222,18 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
 .faith-sbar-track {
   position: relative;
   width: 100%;
-  height: 30px;
-  background: #f1f5fb;
-  border-radius: 10px;
+  height: 28px;
+  background: #eef2f8;
+  border-radius: 8px;
   overflow: hidden;
   display: flex;
   align-items: stretch;
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
   background-image: linear-gradient(
     to right,
-    transparent 24.8%, rgba(148, 163, 184, 0.22) 25%, transparent 25.2%,
-    transparent 49.8%, rgba(148, 163, 184, 0.22) 50%, transparent 50.2%,
-    transparent 74.8%, rgba(148, 163, 184, 0.22) 75%, transparent 75.2%
+    transparent 24.8%, rgba(148, 163, 184, 0.25) 25%, transparent 25.2%,
+    transparent 49.8%, rgba(148, 163, 184, 0.25) 50%, transparent 50.2%,
+    transparent 74.8%, rgba(148, 163, 184, 0.25) 75%, transparent 75.2%
   );
 }
 .faith-seg-1,
@@ -236,60 +243,32 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
   align-items: center;
   justify-content: flex-end;
   box-sizing: border-box;
-  font-size: 0.78em;
+  font-size: 0.77em;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  transition: filter 0.18s ease;
-}
-.faith-sbar-row:hover .faith-seg-1,
-.faith-sbar-row:hover .faith-seg-2 {
-  filter: brightness(1.05);
 }
 .faith-seg-1 {
-  padding-right: 0.5rem;
+  padding-right: 0.48rem;
   color: #ffffff;
-  border-radius: 10px 0 0 10px;
+  background: #1e40af;
+  border-radius: 8px 0 0 8px;
 }
 .faith-seg-1.only {
-  border-radius: 10px;
+  border-radius: 8px;
 }
 .faith-seg-2 {
-  border-radius: 0 10px 10px 0;
+  border-radius: 0 8px 8px 0;
   justify-content: center;
   font-size: 0.72em;
-}
-
-/* Color themes per row */
-.is-faith .faith-seg-1 {
-  background: linear-gradient(90deg, #00265e 0%, #1d4ed8 100%);
-}
-.is-faith .faith-seg-2 {
   background: repeating-linear-gradient(
     -45deg,
-    #60a5fa,
-    #60a5fa 5px,
-    #bfdbfe 5px,
-    #bfdbfe 10px
+    #93c5fd,
+    #93c5fd 5px,
+    #dbeafe 5px,
+    #dbeafe 10px
   );
   border-left: 2px solid #ffffff;
-  color: #00265e;
-}
-.is-base .faith-seg-1 {
-  background: linear-gradient(90deg, #64748b 0%, #7c93b5 100%);
-}
-.is-base .faith-seg-2 {
-  background: repeating-linear-gradient(
-    -45deg,
-    #cbd5e1,
-    #cbd5e1 5px,
-    #e2e8f0 5px,
-    #e2e8f0 10px
-  );
-  border-left: 2px solid #ffffff;
-  color: #334155;
-}
-.is-drop .faith-seg-1 {
-  background: linear-gradient(90deg, #dc6b6b 0%, #ef8a8a 100%);
+  color: #1e3a8a;
 }
 
 .faith-sbar-nums {
@@ -300,32 +279,33 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
   font-variant-numeric: tabular-nums;
 }
 .faith-sbar-total {
-  font-size: 0.98em;
+  font-size: 0.97em;
   font-weight: 800;
-  color: #334155;
+  color: #1e293b;
 }
 .is-faith .faith-sbar-total {
   color: #00265e;
-  font-size: 1.06em;
+  font-size: 1.04em;
 }
 .faith-sbar-delta {
   font-size: 0.74em;
   font-weight: 600;
-  color: #64748b;
-  margin-top: 0.12rem;
+  color: #475569;
+  margin-top: 0.1rem;
 }
 .is-faith .faith-sbar-delta {
-  color: #166534;
-  background: #dcfce7;
-  padding: 0.06rem 0.42rem;
-  border-radius: 999px;
+  color: #1e40af;
+  font-weight: 700;
 }
 
 .faith-axis-row {
   display: grid;
-  grid-template-columns: 195px 1fr 118px;
+  grid-template-columns: 195px 1fr 112px;
   gap: 0.8rem;
-  margin-top: 0.35rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 0.6rem;
+  margin-top: 0.25rem;
   font-size: 0.74em;
   font-weight: 600;
   color: #94a3b8;
@@ -353,11 +333,11 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
   box-sizing: border-box;
 }
 
-/* Separate Force-Geometry Grounding Chart (Paired Shape + Pose Bars) */
+/* Separate Force-Geometry Grounding Chart (Strict 2-Color Teal + Navy Encoding) */
 .faith-causal-list {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.65rem;
   width: 100%;
 }
 .faith-causal-row {
@@ -365,6 +345,13 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
   grid-template-columns: 195px 1fr;
   align-items: center;
   gap: 0.8rem;
+  padding: 0.48rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+.faith-causal-row.is-normal {
+  background: #f3f7ff;
+  border-color: #d6e4fb;
 }
 @media (max-width: 680px) {
   .faith-causal-row {
@@ -391,7 +378,7 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
 .faith-pair-bars {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.32rem;
   width: 100%;
 }
 .faith-mini-bar {
@@ -402,35 +389,38 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
 }
 .faith-mini-track {
   height: 13px;
-  background: #f1f5fb;
+  background: #eef2f8;
   border-radius: 999px;
   overflow: hidden;
+  background-image: linear-gradient(
+    to right,
+    transparent 24.8%, rgba(148, 163, 184, 0.22) 25%, transparent 25.2%,
+    transparent 49.8%, rgba(148, 163, 184, 0.22) 50%, transparent 50.2%,
+    transparent 74.8%, rgba(148, 163, 184, 0.22) 75%, transparent 75.2%
+  );
 }
 .faith-mini-fill {
   height: 100%;
   border-radius: 999px;
 }
 .faith-mini-fill.shape {
-  background: #38bdf8;
-}
-.faith-mini-fill.shape.muted {
-  background: #93c5fd;
+  background: #0d9488;
 }
 .faith-mini-fill.pose {
-  background: linear-gradient(90deg, #00265e 0%, #2563eb 100%);
-}
-.faith-mini-fill.pose.drop {
-  background: #e06c6c;
+  background: #1e40af;
 }
 .faith-mini-val {
   font-size: 0.8em;
   font-weight: 700;
   text-align: right;
   font-variant-numeric: tabular-nums;
-  color: #334155;
+  color: #1e293b;
 }
-.faith-mini-val.drop {
-  color: #b91c1c;
+.faith-mini-val.shape-v {
+  color: #0f766e;
+}
+.faith-mini-val.pose-v {
+  color: #1e3a8a;
 }
 </style>
 
@@ -593,11 +583,11 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
         <div class="faith-pair-bars">
           <div class="faith-mini-bar">
             <div class="faith-mini-track"><div class="faith-mini-fill shape" style="width: 93.9%;"></div></div>
-            <span class="faith-mini-val">93.9%</span>
+            <span class="faith-mini-val shape-v">93.9%</span>
           </div>
           <div class="faith-mini-bar">
             <div class="faith-mini-track"><div class="faith-mini-fill pose" style="width: 89.0%;"></div></div>
-            <span class="faith-mini-val">89.0%</span>
+            <span class="faith-mini-val pose-v">89.0%</span>
           </div>
         </div>
       </div>
@@ -609,12 +599,12 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
         </div>
         <div class="faith-pair-bars">
           <div class="faith-mini-bar">
-            <div class="faith-mini-track"><div class="faith-mini-fill shape muted" style="width: 34.2%;"></div></div>
-            <span class="faith-mini-val drop">34.2%</span>
+            <div class="faith-mini-track"><div class="faith-mini-fill shape" style="width: 34.2%;"></div></div>
+            <span class="faith-mini-val shape-v">34.2%</span>
           </div>
           <div class="faith-mini-bar">
-            <div class="faith-mini-track"><div class="faith-mini-fill pose drop" style="width: 11.0%;"></div></div>
-            <span class="faith-mini-val drop">11.0%</span>
+            <div class="faith-mini-track"><div class="faith-mini-fill pose" style="width: 11.0%;"></div></div>
+            <span class="faith-mini-val pose-v">11.0%</span>
           </div>
         </div>
       </div>
@@ -626,12 +616,12 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
         </div>
         <div class="faith-pair-bars">
           <div class="faith-mini-bar">
-            <div class="faith-mini-track"><div class="faith-mini-fill shape muted" style="width: 36.8%;"></div></div>
-            <span class="faith-mini-val drop">36.8%</span>
+            <div class="faith-mini-track"><div class="faith-mini-fill shape" style="width: 36.8%;"></div></div>
+            <span class="faith-mini-val shape-v">36.8%</span>
           </div>
           <div class="faith-mini-bar">
-            <div class="faith-mini-track"><div class="faith-mini-fill pose drop" style="width: 23.3%;"></div></div>
-            <span class="faith-mini-val drop">23.3%</span>
+            <div class="faith-mini-track"><div class="faith-mini-fill pose" style="width: 23.3%;"></div></div>
+            <span class="faith-mini-val pose-v">23.3%</span>
           </div>
         </div>
       </div>
@@ -644,15 +634,23 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
         <div class="faith-pair-bars">
           <div class="faith-mini-bar">
             <div class="faith-mini-track"><div class="faith-mini-fill shape" style="width: 93.5%;"></div></div>
-            <span class="faith-mini-val">93.5%</span>
+            <span class="faith-mini-val shape-v">93.5%</span>
           </div>
           <div class="faith-mini-bar">
-            <div class="faith-mini-track"><div class="faith-mini-fill pose drop" style="width: 1.2%;"></div></div>
-            <span class="faith-mini-val drop">0.8%</span>
+            <div class="faith-mini-track"><div class="faith-mini-fill pose" style="width: 1.2%;"></div></div>
+            <span class="faith-mini-val pose-v">0.8%</span>
           </div>
         </div>
       </div>
 
+    </div>
+
+    <div class="faith-axis-row" style="grid-template-columns: 195px 1fr 48px; gap: 0.55rem 0.8rem;">
+      <div></div>
+      <div class="faith-axis-ticks">
+        <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+      </div>
+      <div></div>
     </div>
 
     <div class="faith-footnote">
