@@ -77,6 +77,57 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
   border: 1px solid #d5e0f5;
 }
 
+.faith-hero-split {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 1.3rem;
+  align-items: center;
+  width: 100%;
+}
+.faith-hero-split img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+}
+.faith-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.faith-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+.faith-feature-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.65rem;
+  background: #f5f7fb;
+  border-left: 3px solid #00265e;
+  border-radius: 6px;
+  font-size: 0.8em;
+  font-weight: 600;
+  color: #1e293b;
+  text-align: center;
+}
+.faith-feature-check {
+  color: #0d9488;
+  font-weight: 800;
+  font-size: 0.95em;
+  line-height: 1;
+}
+@media (max-width: 820px) {
+  .faith-hero-split {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+}
 /* Video showcase */
 .faith-video-stack {
   display: flex;
@@ -463,21 +514,27 @@ conference: 'Carnegie Mellon University<sup>1</sup> &nbsp;&middot;&nbsp; Multipl
 <div class="faith-wrap">
 
   <!-- Status Banner -->
-  <div class="faith-status-banner" style="margin-bottom: 1.1rem; padding: 0.7rem 1rem;">
+  <div class="faith-status-banner" style="margin-bottom: 0.95rem; padding: 0.6rem 0.95rem; font-size: 0.9em;">
     <strong>Early Preview:</strong> Initial zero-shot UR5e hardware demos and preliminary simulation results from our ongoing work on <strong>FAITH</strong>. Full technical details will be released in our upcoming paper.
   </div>
 
-  <!-- 1. Hero Overview Figure + Compact 3-Sentence Pitch -->
-  <div class="pastel-card-inner" style="display: flex; flex-direction: column; align-items: center; margin-bottom: 1.5rem; padding: 1.25rem 1.5rem;">
-    <img class="project_pic" style="width: 100%; max-width: 740px; height: auto; border-radius: 10px; margin: 0 0 0.85rem 0;" src="/images/faith/teaser_rollout.png" alt="FAITH zero-shot UR5e blind insertion on held-out Cross peg with real-time 3D belief convergence" />
-    <p class="faith-lead" style="margin-bottom: 0.55rem; font-size: 0.96em;">
-      Inserting an unfamiliar part without vision under wide pose uncertainty is ambiguous because identical wrist force-torque (F/T) wrenches can arise across distinct 3D shapes and 6D poses. Given candidate 3D shapes and coarse pose priors, <strong>FAITH</strong> uses a contact-belief estimator with a learned contact world model to guide a <strong>co-adapted RL active search policy</strong>&mdash;selecting multi-step disambiguating probes rather than myopic single-step MPC. Once shape and 6D pose uncertainty narrow, FAITH hands off to a local compliant blind insertion policy across unseen peg-held and bore-held parts (including held-out Cross, Ellipse, and US Charger families).
-    </p>
-    <div class="faith-pill-row" style="margin-top: 0.1rem;">
-      <span class="faith-pill">No Online Vision</span>
-      <span class="faith-pill">Co-Adapted RL Active Search</span>
-      <span class="faith-pill">64 Unseen 3D Part Pairs</span>
-      <span class="faith-pill">Zero-Shot UR5e Transfer</span>
+  <!-- 1. Hero Side-by-Side Split: Overview Figure + 3-Sentence Pitch & 2x2 Feature Grid -->
+  <div class="pastel-card-inner" style="margin-bottom: 1.25rem; padding: 1.1rem 1.3rem;">
+    <div class="faith-hero-split">
+      <div>
+        <img class="project_pic" src="/images/faith/teaser_rollout.png" alt="FAITH zero-shot UR5e blind insertion on held-out Cross peg with real-time 3D belief convergence" />
+      </div>
+      <div class="faith-hero-copy">
+        <p class="faith-lead" style="margin: 0; font-size: 0.90em; line-height: 1.54; text-align: left;">
+          Inserting an unfamiliar part without vision under wide pose uncertainty is ambiguous because identical wrist force-torque (F/T) wrenches can arise across distinct 3D shapes and 6D poses. Given candidate 3D shapes and coarse pose priors, <strong>FAITH</strong> pairs a contact-belief estimator and learned contact world model with a <strong>co-adapted RL active search policy</strong>&mdash;selecting multi-step disambiguating probes rather than myopic single-step MPC&mdash;before handing off to local compliant blind insertion across unseen peg-held and bore-held parts (including held-out Cross, Ellipse, and US Charger families).
+        </p>
+        <div class="faith-feature-grid">
+          <div class="faith-feature-item"><span class="faith-feature-check">&#10003;</span>No Online Vision</div>
+          <div class="faith-feature-item"><span class="faith-feature-check">&#10003;</span>Co-Adapted RL Search</div>
+          <div class="faith-feature-item"><span class="faith-feature-check">&#10003;</span>Unseen Geometry</div>
+          <div class="faith-feature-item"><span class="faith-feature-check">&#10003;</span>Zero-Shot Sim2Real</div>
+        </div>
+      </div>
     </div>
   </div>
 
